@@ -8,7 +8,9 @@
 [![Express](https://img.shields.io/badge/Express-5.x-black?logo=express)](https://expressjs.com)
 [![EJS](https://img.shields.io/badge/EJS-Templating-orange)](https://ejs.co)
 [![License: ISC](https://img.shields.io/badge/License-ISC-blue)](#license)
-[![Render](https://img.shields.io/badge/Deployed%20on-Render-46e3b7?logo=render)](https://render.com)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46e3b7?logo=render)](https://jobify-17wq.onrender.com)
+
+### 🌐 [Live Demo → jobify-17wq.onrender.com](https://jobify-17wq.onrender.com)
 
 </div>
 
