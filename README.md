@@ -73,16 +73,16 @@
 
 ## 🛠️ Tech Stack
 
-| Layer            | Technology                         |
-| ---------------- | ---------------------------------- |
-| **Runtime**      | Node.js (v18+)                     |
-| **Framework**    | Express.js 5.x                     |
-| **Templating**   | EJS + express-ejs-layouts          |
-| **Sessions**     | express-session                    |
-| **File Uploads** | Multer                             |
-| **Styling**      | Vanilla CSS (custom design system) |
-| **Fonts**        | Google Fonts – Inter               |
-| **Deployment**   | Render.com                         |
+| Layer            | Technology                                     |
+| ---------------- | ---------------------------------------------- |
+| **Runtime**      | Node.js (v18+)                                 |
+| **Framework**    | Express.js 5.x                                 |
+| **Templating**   | EJS + express-ejs-layouts                      |
+| **Sessions**     | express-session                                |
+| **File Uploads** | Multer                                         |
+| **Styling**      | Vanilla CSS (custom design system)             |
+| **Fonts**        | Google Fonts – Inter                           |
+| **Deployment**   | [Render.com](https://jobify-17wq.onrender.com) |
 
 ---
 
@@ -185,6 +185,8 @@ Create a `.env` file based on `.env.example`:
    - `NODE_ENV` → `production`
 
 6. Click **Deploy**. Render will automatically assign a public URL.
+
+🌐 **Live App:** [https://jobify-17wq.onrender.com](https://jobify-17wq.onrender.com)
 
 > **Note:** Render's free tier uses an ephemeral file system. Resume files uploaded by applicants will not persist across server restarts. For production use, integrate a cloud storage solution like **Cloudinary** or **AWS S3**.
 
