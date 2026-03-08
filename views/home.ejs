@@ -1,0 +1,100 @@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="home.css" />
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🚀 #1 Job Portal in India</div>
+    <h1>Find Your <span class="hero-highlight">Dream Job</span><br>& Build Your Future</h1>
+    <p class="hero-sub">Discover thousands of job opportunities from top companies. Whether you're a fresher or a seasoned professional, your next career move starts here.</p>
+    <div class="hero-actions">
+      <a href="/jobs" class="btn-primary">Browse All Jobs →</a>
+      <% if (!locals.userEmail) { %>
+        <a href="/register" class="btn-outline">Post a Job</a>
+      <% } else { %>
+        <a href="/new-job" class="btn-outline">Post a Job</a>
+      <% } %>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>20+</strong><span>Companies</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>4</strong><span>Categories</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>100%</strong><span>Free to Apply</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="https://webnox.in/wp-content/uploads/2022/10/Job-Portal-Software.png" alt="Job Portal Illustration" />
+  </div>
+</section>
+
+<!-- TOP COMPANIES -->
+<section class="topcompanies">
+  <div class="section-header">
+    <h2>Top Companies Hiring Now</h2>
+    <p>Explore opportunities from the world's leading organizations</p>
+  </div>
+  <div class="cards-container">
+    <% cards.forEach(function(card) { %>
+      <div class="company-card">
+        <div class="company-card-top">
+          <div class="company-logos">
+            <% card.logos.forEach(function(logoUrl) { %>
+              <img src="<%= logoUrl %>" alt="<%= card.title %> company logo" />
+            <% }) %>
+          </div>
+          <span class="company-type-badge"><%= card.title %></span>
+        </div>
+        <p class="company-hiring"><strong><%= card.totalHiring %></strong> open positions</p>
+        <a href="/jobs" class="company-cta">View Jobs →</a>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<!-- JOB CATEGORIES -->
+<section class="jobcategories">
+  <div class="section-header">
+    <h2>Explore Job Categories</h2>
+    <p>Find the right role based on your interests and skills</p>
+  </div>
+  <div class="categorycard">
+    <a href="/jobs">⚙️ Engineering</a>
+    <a href="/jobs">🌍 Remote</a>
+    <a href="/jobs">🚀 Startups</a>
+    <a href="/jobs">📦 Product</a>
+    <a href="/jobs">🏢 MNC</a>
+    <a href="/jobs">💻 Software IT</a>
+    <a href="/jobs">📊 Analytics</a>
+    <a href="/jobs">🎓 Internship</a>
+    <a href="/jobs">🟢 Fresher</a>
+    <a href="/jobs">📣 Marketing</a>
+  </div>
+</section>
+
+<!-- RECOMMENDED JOBS -->
+<section class="recommendedjob">
+  <div class="section-header">
+    <h2>Jobs You May Like</h2>
+    <p>Handpicked recommendations based on hot openings</p>
+  </div>
+  <div class="rec-grid">
+    <% jobs.forEach(function(job) { %>
+      <div class="rec-card">
+        <div class="rec-card-header">
+          <img src="<%= job.companyLogo %>" alt="<%= job.companyName %> logo" />
+          <div>
+            <h4><%= job.title %></h4>
+            <p class="rec-company"><%= job.companyName %></p>
+          </div>
+        </div>
+        <div class="rec-card-body">
+          <span class="rec-tag">📍 <%= job.location %></span>
+          <span class="rec-tag">💼 <%= job.experience %></span>
+          <span class="rec-date">🕒 <%= job.dateOfPost %></span>
+        </div>
+        <a href="/jobs" class="rec-apply-btn">Apply Now →</a>
+      </div>
+    <% }) %>
+  </div>
+</section>

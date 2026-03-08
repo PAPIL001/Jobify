@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobify – Find your Dream Job</title>
+    <link rel="stylesheet" href="layout.css">
+</head>
+<body>
+  <!-- STICKY NAVBAR -->
+  <header>
+    <div class="navbar">
+      <nav id="left">
+        <a href="/" class="logo-link"><img src="https://www.munich-startup.de/wp-content/uploads/2018/06/jobify-logo-munich-startups.jpg" alt="Jobify Logo"></a>
+        <div class="nav-links">
+          <a href="/jobs">Jobs</a>
+          <% if (locals.userEmail) { %>
+            <a href="/new-job">Post a Job</a>
+            <a href="/logout" class="nav-logout">Logout</a>
+          <% } else { %>
+            <a href="/login" class="nav-btn">Recruiter Login</a>
+          <% } %>
+        </div>
+      </nav>
+
+      <nav id="right">
+        <input type="text" placeholder="Search your Dream Job" id="search">
+        <button>Search</button>
+      </nav>
+
+      <!-- Hamburger for mobile -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="/">Home</a>
+      <a href="/jobs">Jobs</a>
+      <% if (locals.userEmail) { %>
+        <a href="/new-job">Post a Job</a>
+        <a href="/logout" class="mob-logout">Logout</a>
+      <% } else { %>
+        <a href="/login" class="mob-btn">Recruiter Login</a>
+      <% } %>
+    </div>
+    <div class="mobile-search" id="mobileSearch" style="display:none;">
+      <input type="text" placeholder="Search jobs…">
+      <button>Go</button>
+    </div>
+  </header>
+
+    <%- body %>
+
+    <footer>
+      <div class="leftpara">
+        <h3>About Jobify</h3>
+        <p>Connecting ambitious professionals with the world's best companies. Find your next big opportunity today.</p>
+      </div>
+      <div class="quicklinks">
+        <h3>Quick Links</h3>
+        <a href="/jobs">Find Jobs</a>
+        <a href="/new-job">Post a Job</a>
+        <a href="/">About Us</a>
+        <a href="/">Contact Us</a>
+      </div>
+      <div class="contact">
+        <h3>Contact Us</h3>
+        <p>📞 +91 98765 43210</p>
+        <p>📍 Bangalore, India</p>
+        <p>✉️ hello@jobify.in</p>
+      </div>
+      <div class="newsletter">
+        <h3>Newsletter</h3>
+        <p>Get the latest job alerts in your inbox.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Your email address">
+          <button>Subscribe</button>
+        </div>
+      </div>
+    </footer>
+    <div class="copyright">
+      <p>© 2026 Jobify. Made with ❤️ by Papil Verma</p>
+    </div>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileSearch = document.getElementById('mobileSearch');
+
+    hamburger.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+      const open = mobileNav.classList.contains('open');
+      mobileSearch.style.display = open ? 'flex' : 'none';
+    });
+  </script>
+</body>
+</html>

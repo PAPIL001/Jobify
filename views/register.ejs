@@ -1,0 +1,38 @@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="register.css" />
+
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h2>Create Recruiter Account</h2>
+      <p>Join Jobify to find the best talent.</p>
+    </div>
+    
+    <% if (locals.errorMessage) { %>
+      <div class="error-message"><%= errorMessage %></div>
+    <% } %>
+
+    <form action="/register" method="POST" class="auth-form">
+      <div class="input-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Create a password" required>
+      </div>
+
+      <button type="submit" class="auth-submit-btn">Register</button>
+    </form>
+
+    <div class="auth-footer">
+      <p>Already have an account? <a href="/login">Log in here</a></p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/applicants.css" />
+
+<div class="applicants-page">
+  <div class="applicants-container">
+    <div class="page-header">
+      <div class="header-left">
+        <h2>Applicants for <%= job.designation %></h2>
+        <p class="company-subtext">at <%= job.companyName %></p>
+      </div>
+      <div class="header-right">
+        <a href="/jobs" class="back-link">← Back to Jobs</a>
+      </div>
+    </div>
+    
+    <% if (applicants && applicants.length > 0) { %>
+      <div class="applicants-grid">
+        <% applicants.forEach((applicant) => { %>
+          <div class="applicant-card">
+            <div class="applicant-header">
+              <div class="avatar">
+                <%= applicant.name.charAt(0).toUpperCase() %>
+              </div>
+              <div class="applicant-info">
+                <h3><%= applicant.name %></h3>
+                <p>Applied recently</p>
+              </div>
+            </div>
+            
+            <div class="applicant-body">
+              <div class="contact-details">
+                <div class="contact-item">
+                  <span class="icon">📞</span>
+                  <span><%= applicant.phone %></span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="applicant-footer">
+              <% if (applicant.resumeUrl) { %>
+                 <a href="/uploads/<%= applicant.resumeUrl %>" class="download-btn" download>📄 Download Resume</a>
+              <% } else { %>
+                 <span class="no-resume">No resume uploaded</span>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <div class="empty-icon">📂</div>
+        <h3>No applicants yet</h3>
+        <p>When candidates apply for this position, they will appear here.</p>
+      </div>
+    <% } %>
+  </div>
+</div>

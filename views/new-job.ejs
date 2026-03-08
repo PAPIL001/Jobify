@@ -1,0 +1,153 @@
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="new-job.css" />
+
+<div class="job-form-page">
+  <div class="job-form-container">
+    <div class="form-header">
+      <h2>Post a New Job</h2>
+      <p>
+        Fill out the details below to publish an open position to our
+        candidates.
+      </p>
+    </div>
+
+    <form action="/new-job" method="POST" class="new-job-form">
+      <div class="form-grid">
+        <div class="input-group">
+          <label for="companyName"
+            >Company Name <span class="required">*</span></label
+          >
+          <input
+            type="text"
+            id="companyName"
+            name="companyName"
+            placeholder="e.g. Google"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="designation"
+            >Job Designation <span class="required">*</span></label
+          >
+          <input
+            type="text"
+            id="designation"
+            name="designation"
+            placeholder="e.g. Senior Software Engineer"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="location">Location <span class="required">*</span></label>
+          <input
+            type="text"
+            id="location"
+            name="location"
+            placeholder="e.g. Bangalore, Karnataka"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="experience"
+            >Experience Required <span class="required">*</span></label
+          >
+          <input
+            type="text"
+            id="experience"
+            name="experience"
+            placeholder="e.g. 2-4 years"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="salary"
+            >Salary Range <span class="required">*</span></label
+          >
+          <input
+            type="text"
+            id="salary"
+            name="salary"
+            placeholder="e.g. INR 18L-25L per year"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="employees"
+            >Company Size <span class="required">*</span></label
+          >
+          <input
+            type="text"
+            id="employees"
+            name="employees"
+            placeholder="e.g. 150,000+ employees"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="companyType"
+            >Company Type <span class="required">*</span></label
+          >
+          <select id="companyType" name="companyType" required>
+            <option value="startup">Startup</option>
+            <option value="product">Product Based</option>
+            <option value="it service">IT Service</option>
+            <option value="mnc">MNC</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="jobCategory"
+            >Job Category <span class="required">*</span></label
+          >
+          <input
+            type="text"
+            id="jobCategory"
+            name="jobCategory"
+            placeholder="e.g. engineering, analytics, Remote"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="input-group full-width">
+        <label for="companyLogo">Company Logo URL (Optional)</label>
+        <input
+          type="url"
+          id="companyLogo"
+          name="companyLogo"
+          placeholder="https://example.com/logo.png"
+        />
+        <small
+          >If left blank, an avatar will be generated based on the company
+          name.</small
+        >
+      </div>
+
+      <div class="input-group full-width">
+        <label for="skills"
+          >Skills Required <span class="required">*</span></label
+        >
+        <input
+          type="text"
+          id="skills"
+          name="skills"
+          placeholder="Java, React, AWS, Microservices (comma separated)"
+          required
+        />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="submit-job-btn">Publish Job</button>
+      </div>
+    </form>
+  </div>
+</div>

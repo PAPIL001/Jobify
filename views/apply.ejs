@@ -1,0 +1,78 @@
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="/new-job.css" />
+
+<div class="job-form-page">
+  <div class="job-form-container" style="max-width: 520px">
+    <div class="form-header">
+      <div style="font-size: 2rem; margin-bottom: 10px">📄</div>
+      <h2>Apply for <%= job.designation %></h2>
+      <p>at <strong><%= job.companyName %></strong> · <%= job.location %></p>
+    </div>
+
+    <form
+      action="/apply/<%= job.id %>"
+      method="POST"
+      enctype="multipart/form-data"
+      class="new-job-form"
+    >
+      <div class="input-group">
+        <label for="name">Full Name <span class="required">*</span></label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="e.g. Ravi Shankar"
+          required
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="phone">Phone Number <span class="required">*</span></label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          placeholder="+91 98765 43210"
+          required
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="resume"
+          >Upload Resume (PDF, DOCX) <span class="required">*</span></label
+        >
+        <input
+          type="file"
+          id="resume"
+          name="resume"
+          accept=".pdf,.doc,.docx"
+          required
+          style="padding: 10px; cursor: pointer"
+        />
+        <small>Max file size: 5MB. PDF or DOCX only.</small>
+      </div>
+
+      <div class="form-actions">
+        <a
+          href="/jobs"
+          style="
+            padding: 14px 20px;
+            text-decoration: none;
+            color: #64748b;
+            font-weight: 600;
+            background: #f1f5f9;
+            border-radius: 12px;
+            font-size: 0.95rem;
+          "
+          >Cancel</a
+        >
+        <button type="submit" class="submit-job-btn">
+          Submit Application →
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
